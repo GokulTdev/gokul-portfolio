@@ -9,9 +9,14 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL
-}));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://gokul-portfolio-psi.vercel.app"
+    ]
+  })
+);
 
 app.use(express.json({ limit: "10kb" }));
 

@@ -1888,11 +1888,16 @@ function BlogPost() {
    CONTACT
 ========================================================= */
 
+
 function Contact() {
   useSEO(
     "Contact | Gokul Thiruvenkatasamy",
     "Contact and social links for Gokul Thiruvenkatasamy."
   );
+
+  // API URL: Localhost during development, Render in production
+  const API_BASE_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:5000";
 
   // FORM STATES
   const [formData, setFormData] = useState({
@@ -1933,7 +1938,7 @@ function Contact() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/contact",
+        `${API_BASE_URL}/api/contact`,
         {
           method: "POST",
           headers: {
@@ -2158,6 +2163,7 @@ function Contact() {
     </Page>
   );
 }
+
 
 
 
