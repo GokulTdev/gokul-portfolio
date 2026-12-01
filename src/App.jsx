@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+
 import {
   Link,
   NavLink,
@@ -104,6 +105,7 @@ function Navbar() {
     { name: "Profession", path: "/profession" },
     { name: "Life", path: "/life" },
     { name: "Blogs", path: "/blogs" },
+    { name: "Contact", path: "/contact" },
   ];
 
   return (
@@ -1642,7 +1644,7 @@ function Life() {
         subtitle="The things that make the day interesting when I am not working with code."
         image="https://ik.imagekit.io/fybcdgl5m/Cric/icecream.jpg?updatedAt=1790684018440"
         theme="life-theme"
-         imageClassName="LifeHeroImage"
+        imageClassName="LifeHeroImage"
       />
 
       <section className="content-section">
@@ -1892,18 +1894,105 @@ function Contact() {
     "Contact and social links for Gokul Thiruvenkatasamy."
   );
 
+  // FORM STATES
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    contact: "",
+    subject: "",
+    message: ""
+  });
+
+  const [status, setStatus] = useState({
+    type: "",
+    message: ""
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  // HANDLE INPUT CHANGES
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  // HANDLE FORM SUBMISSION
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setLoading(true);
+
+    setStatus({
+      type: "",
+      message: ""
+    });
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Unable to send your message."
+        );
+      }
+
+      // SUCCESS MESSAGE
+      setStatus({
+        type: "success",
+        message: "Your message has been sent successfully!"
+      });
+
+      // RESET FORM
+      setFormData({
+        name: "",
+        email: "",
+        contact: "",
+        subject: "",
+        message: ""
+      });
+
+    } catch (error) {
+      console.error("Contact form error:", error);
+
+      setStatus({
+        type: "error",
+        message:
+          error.message || "Something went wrong. Please try again."
+      });
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Page className="contact-page">
 
       <PageHero
         eyebrow="CONTACT"
         title="Let's connect."
-        subtitle="Replace these placeholders with your real social profiles before deployment."
+        subtitle="Have something to discuss? Send me a message."
         theme="contact-theme"
       />
 
       <section className="content-section">
 
+        {/* SOCIAL CONTACT CARDS */}
         <div className="contact-grid">
 
           <a
@@ -1950,11 +2039,127 @@ function Contact() {
 
         </div>
 
+        {/* CONTACT FORM */}
+        <div className="contact-form-container">
+
+          <form
+            className="contact-form"
+            onSubmit={handleSubmit}
+          >
+
+            {/* NAME */}
+            <div className="form-group">
+              <label htmlFor="name">Name</label>
+
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Enter your name"
+                value={formData.name}
+                onChange={handleChange}
+                maxLength={100}
+                required
+              />
+            </div>
+
+            {/* EMAIL */}
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                value={formData.email}
+                onChange={handleChange}
+                maxLength={254}
+                required
+              />
+            </div>
+
+            {/* CONTACT NUMBER */}
+            <div className="form-group">
+              <label htmlFor="contact">
+                Contact Number
+              </label>
+
+              <input
+                type="tel"
+                id="contact"
+                name="contact"
+                placeholder="Enter your contact number"
+                value={formData.contact}
+                onChange={handleChange}
+                maxLength={30}
+                required
+              />
+            </div>
+
+            {/* SUBJECT */}
+            <div className="form-group">
+              <label htmlFor="subject">Subject</label>
+
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Enter subject"
+                value={formData.subject}
+                onChange={handleChange}
+                maxLength={150}
+                required
+              />
+            </div>
+
+            {/* MESSAGE */}
+            <div className="form-group">
+              <label htmlFor="message">Message</label>
+
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Write your message here..."
+                value={formData.message}
+                onChange={handleChange}
+                maxLength={3000}
+                required
+              />
+            </div>
+
+            {/* SUBMIT BUTTON */}
+            <button
+              type="submit"
+              className="submit-btn"
+              disabled={loading}
+            >
+              {loading ? "Sending..." : "Send Message"}
+            </button>
+
+            {/* SUCCESS / ERROR MESSAGE */}
+            {status.message && (
+              <p
+                className={`form-status ${status.type}`}
+                role="status"
+                aria-live="polite"
+              >
+                {status.message}
+              </p>
+            )}
+
+          </form>
+
+        </div>
+
       </section>
 
     </Page>
   );
 }
+
+
 
 /* =========================================================
    NOT FOUND
@@ -2033,6 +2238,9 @@ function Footer() {
 
           <Link to="/blogs">
             Blogs
+          </Link>
+          <Link to="/blogs">
+            Contact
           </Link>
 
         </div>
