@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import LovePageHero from "./LovePageHero.jsx";
 
 import {
   Link,
@@ -1132,7 +1133,7 @@ function Sports() {
           <div className="sports-player-card">
 
             <SafeImage
-              src="https://ik.imagekit.io/fybcdgl5m/Cric/kaadu.jpg?updatedAt=1790684016384"
+              src="https://ik.imagekit.io/fybcdgl5m/Cric/Yellove.jpeg"
               alt="Cricket inspiration"
               className="sports-player-image"
             />
@@ -1200,18 +1201,31 @@ function Sports() {
     </Page>
   );
 }
-
+const featuredCricketPhotos = [
+  {
+    src: "https://ik.imagekit.io/fybcdgl5m/Cric/tvtTrophy.jpeg?updatedAt=1790838299465",
+    alt: "TVT Cricket Trophy",
+    caption: "A moment worth celebrating",
+    className: "tvtTrophy",
+  },
+  {
+    src: "https://ik.imagekit.io/fybcdgl5m/Cric/cricketPrize.jpeg",
+    alt: "Cricket Prize",
+    caption: "A fiery 5-fer spell",
+    className: "cricketPrize",
+  },
+];
 function CricketGallery() {
   const cricketPhotos = [
     {
       src: "https://ik.imagekit.io/fybcdgl5m/Cric/cup3.jpeg",
       alt: "Cricket trophy",
-      caption: "A moment worth celebrating",
+      caption: "Play to Win",
     },
     {
       src: "https://ik.imagekit.io/fybcdgl5m/Cric/cup1.jpeg",
       alt: "Cricket cup",
-      caption: "The reward for the game",
+      caption: "The Winner takes it all",
     },
     {
       src: "https://ik.imagekit.io/fybcdgl5m/Cric/POTS.jpeg",
@@ -1221,7 +1235,17 @@ function CricketGallery() {
     {
       src: "https://ik.imagekit.io/fybcdgl5m/Cric/IMG_20190116_092953_Bokeh.jpg?updatedAt=1790673025165",
       alt: "A cricket ground",
-      caption: "The atmosphere of the ground",
+      caption: "The harder the battle, the sweeter the victory.",
+    },
+    {
+      src: "https://ik.imagekit.io/fybcdgl5m/Cric/POM.jpeg",
+      alt: "Player of the match",
+      caption: "Player of the match",
+    },
+    {
+      src: "https://ik.imagekit.io/fybcdgl5m/Cric/Chepauk.jpeg",
+      alt: "Player of the match",
+      caption: "Yellove",
     },
   ];
 
@@ -1240,6 +1264,18 @@ function CricketGallery() {
       />
 
       <section className="content-section cricket-gallery-section">
+
+        {/* FEATURED IMAGES */}
+        <div className="featured-cricket-gallery">
+          {featuredCricketPhotos.map((photo) => (
+            <figure className={photo.className} key={photo.src}>
+              <img src={photo.src} alt={photo.alt} loading="lazy" />
+              <figcaption>{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+
+        {/* NORMAL CRICKET GALLERY */}
         <div className="cricket-gallery">
           {cricketPhotos.map((photo) => (
             <figure className="cricket-photo" key={photo.src}>
@@ -1248,6 +1284,7 @@ function CricketGallery() {
             </figure>
           ))}
         </div>
+
       </section>
     </Page>
   );
@@ -1452,7 +1489,7 @@ function Entertainment() {
         eyebrow="ENTERTAINMENT"
         title="Stories stay with us."
         subtitle="I enjoy entertainment that has strong characters, meaningful journeys, memorable music, humour, tension or ideas worth thinking about."
-        image="/images/entertainment.jpg"
+        image="https://ik.imagekit.io/fybcdgl5m/Cric/books.jpeg"
         theme="entertainment-theme"
       />
 
@@ -1523,6 +1560,25 @@ function Entertainment() {
 
       </section>
 
+      <div className="entertainmentImages">
+        <img
+          src="https://ik.imagekit.io/fybcdgl5m/Cric/masterTheBlaster.jpeg"
+          alt="Entertainment"
+          className="gallery-img gta"
+        />
+
+        <img
+          src="https://ik.imagekit.io/fybcdgl5m/Cric/WhatsApp%20Image%202026-12-02%20at%2010.43.48%20AM.jpeg"
+          alt="Master"
+          className="gallery-img masterImg"
+        />
+
+        <img
+          src="https://ik.imagekit.io/fybcdgl5m/Cric/devil.jpeg"
+          alt="Devil"
+          className="gallery-img devilImg"
+        />
+      </div>
     </Page>
   );
 }
@@ -1625,6 +1681,146 @@ function Space() {
   );
 }
 
+function Love() {
+  useSEO(
+    "Love | Gokul Thiruvenkatasamy",
+    "Love, beautiful memories and special moments."
+  );
+
+  return (
+    <Page className="sports-page">
+
+      <LovePageHero
+        eyebrow="LOVE"
+        title="Where there is love there is life"
+        subtitle="There is only one happiness in this life, to love and be loved."
+        image="https://ik.imagekit.io/fybcdgl5m/Cric/flowerLove.jpeg?updatedAt=1796199316877"
+        theme="sports-theme"
+        className="LoveHeroImage"
+      />
+
+    </Page>
+  );
+}
+
+function Memories() {
+  useSEO(
+    "Sports | Gokul Thiruvenkatasamy",
+    "Sports interests of Gokul Thiruvenkatasamy including cricket, volleyball and badminton."
+  );
+
+  return (
+    <Page className="sports-page">
+
+      <PageHero
+        eyebrow="Memories"
+        title="Collect beautiful moments and let them tell the story of your life."
+        subtitle="We didn't realize we were making memories, we just knew we were having fun"
+        image="https://ik.imagekit.io/fybcdgl5m/Cric/collegeMemoies.jpeg"
+        theme="Memories-theme"
+        className="sportsHeroImage"
+      />
+
+
+
+      <section className="content-section">
+
+        <div className="sports-grid">
+
+          <div className="sports-player-card">
+
+            <SafeImage
+              src="https://ik.imagekit.io/fybcdgl5m/Cric/beachLove.jpeg?updatedAt=1796199316739"
+              alt="Marina"
+              className="sports-player-image"
+            />
+
+            <div className="sports-player-overlay">
+              <span>Beach Love</span>
+              <h3>Marina</h3>
+              <p>
+                Salt air drifts where blue meets gold,
+                Rolling waves that never tire,
+                Warm sand slips through fingers cold,
+                Sun sinks low like ember fire.
+              </p>
+            </div>
+
+          </div>
+
+          <div className="sports-player-card">
+
+            <SafeImage
+              src="https://ik.imagekit.io/fybcdgl5m/Cric/leadingLine.jpeg?updatedAt=1796199316771"
+              alt="Football inspiration"
+              className="sideLeadingLine"
+            />
+
+            <div className="sports-player-overlay">
+              <span>Hill Love</span>
+              <h3>Yecaurd</h3>
+              <p>
+                Cool shadows gather in each hollow fold,
+                While distant ridges catch the evening gold.
+                No rush remains upon the steady ground—
+                Just open sky and earth without a sound.
+              </p>
+            </div>
+
+          </div>
+
+          <div className="sports-player-card">
+
+            <SafeImage
+              src="https://ik.imagekit.io/fybcdgl5m/Cric/munnar.jpeg?updatedAt=1796199315642"
+              alt="Munnar"
+              className="sports-player-image"
+            />
+
+            <div className="sports-player-overlay">
+              <span>Hill Love</span>
+              <h3>Munnar</h3>
+              <p>
+                Salt air drifts where blue meets gold,
+                Rolling waves that never tire,
+                Warm sand slips through fingers cold,
+                Sun sinks low like ember fire.
+              </p>
+            </div>
+
+          </div>
+          <div className="sports-player-card">
+
+            <SafeImage
+              src="https://ik.imagekit.io/fybcdgl5m/Cric/closeShotVarkala.jpeg?updatedAt=1796199316706"
+              alt="Marina"
+              className="sports-player-image"
+            />
+
+            <div className="sports-player-overlay">
+              <span>Beach Love</span>
+              <h3>Marina</h3>
+              <p>
+                Salt air drifts where blue meets gold,
+                Rolling waves that never tire,
+                Warm sand slips through fingers cold,
+                Sun sinks low like ember fire.
+              </p>
+            </div>
+
+          </div>
+
+
+        </div>
+
+
+
+      </section>
+
+    </Page>
+  );
+}
+
 /* =========================================================
    LIFE PAGE
 ========================================================= */
@@ -1677,6 +1873,16 @@ function Life() {
             <h3>Sky & Nature</h3>
             <p>Stars • Planets • Nature</p>
           </Link>
+          <Link to="/Love" className="life-tile tile-Love">
+            <span>💕</span>
+            <h3>Love</h3>
+            <p>Stars • Planets • Nature</p>
+          </Link>
+          <Link to="/Memories" className="life-tile tile-Memories">
+            <span className='iconTitle'> ↺ 🔙</span>
+            <h3></h3>
+            <p>Stars • Planets • Nature</p>
+          </Link>
 
         </div>
 
@@ -1687,7 +1893,7 @@ function Life() {
 }
 
 /* =========================================================
-   BLOG DATA
+   BLOG DATA ᶠᶸᶜᵏᵧₒᵤ!
 ========================================================= */
 
 const blogs = [
@@ -2328,6 +2534,14 @@ export default function App() {
         <Route
           path="/space"
           element={<Space />}
+        />
+        <Route
+          path="/love"
+          element={<Love />}
+        />
+        <Route
+          path="/Memories"
+          element={<Memories />}
         />
 
         <Route
